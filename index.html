@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garden 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9dfc3;--card:#f6efd9;--ink:#6b4e7d;--sage:#6f8562;--gold:#a9822f;--rose:#b4636a}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2a27;--card:#283631;--ink:#eee4c6;--sage:#90a883;--gold:#d0ab58;--rose:#d98c90}}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:500 18px Cambria,'Cormorant Garamond',Georgia,serif}
+main{max-width:860px;margin:auto}
+h1,h2{font-family:Cambria,'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;text-align:center;margin:4px 0 10px}
+h1{font-size:34px;letter-spacing:.08em}
+svg{width:100%;display:block}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0}
+button,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--gold);border-radius:20px 4px;padding:6px 14px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+section{background:var(--card);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;border-radius:90px 90px 14px 14px;padding:26px 18px 18px;margin:18px 4px}
+.row{display:flex;gap:8px;margin:6px 0;align-items:center}
+.row input:not([type=checkbox]),.row span{flex:1;min-width:0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--sage)}
+textarea{width:100%;min-height:80px;border-radius:14px}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.days i{aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);background:var(--sage)}
+
+:root{--bg:#f3e4dc;--card:#fdf6e6;--ink:#6b4e7d;--sage:#6b8a3e;--gold:#a9822f;--rose:#d9668a;--lead:#4a3a2c}
+@media(prefers-color-scheme:dark){:root{--bg:#211a2e;--card:#2f2640;--ink:#f4e8d2;--sage:#9bbd6a;--gold:#d8b25e;--rose:#e88aa8}}
+body{background:radial-gradient(circle at 0 0,#b9a0d855,transparent 45%),radial-gradient(circle at 100% 30%,#f2a9b955,transparent 45%),radial-gradient(circle at 20% 100%,#8fb8c955,transparent 45%),var(--bg)}
+section{border:5px solid var(--lead);outline:3px solid var(--gold);outline-offset:2px;margin:0;background:linear-gradient(#e8b4c844,transparent 90px),var(--card)}
+section h2::before,section h2::after{content:" ✿ ";color:var(--rose)}
+#view{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;padding:8px 4px;align-items:start}
+.wide{grid-column:1/-1}
+.pics{columns:3 180px;gap:12px}
+figure{break-inside:avoid;margin:0 0 12px;border:4px solid var(--lead);outline:2px solid var(--gold);border-radius:80px 80px 8px 8px;overflow:hidden;text-align:center}
+figure img{width:100%;display:block}
+.fly{animation:f 6s ease-in-out infinite alternate}@keyframes f{to{translate:14px -12px}}
+@media(prefers-reduced-motion:reduce){.fly{animation:none}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.tile{padding:0;border:0;background:none;text-align:center;border-radius:0}
+.tile *{pointer-events:none}
+.cover{display:block;aspect-ratio:1;border:4px solid var(--lead);outline:2px solid var(--gold);border-radius:18px;overflow:hidden;margin-bottom:8px}
+.cover img,.cover svg{width:100%;height:100%;object-fit:cover}
+.drop{animation:dr 1s linear infinite}@keyframes dr{to{translate:6px 18px;opacity:0}}
+.tl{border-left:4px solid var(--sage);padding-left:12px;margin:8px 0}
+select{font:inherit;color:var(--ink);background:var(--card)}
+@media(prefers-reduced-motion:reduce){.drop{animation:none}}
+main{max-width:1100px}
+#shell{display:grid;grid-template-columns:140px 1fr;gap:14px;margin-top:10px}
+#side{flex-direction:column;justify-content:flex-start;margin:8px 0}
+@media(max-width:560px){#shell{grid-template-columns:96px 1fr}#side button{padding:6px}}
+html{min-height:100%}
+body{padding:0;min-height:100vh;background:radial-gradient(circle at 92% 75%,#d9a0d066 0 90px,transparent 92px),radial-gradient(circle at 35% 92%,#e8a0b866 0 130px,transparent 132px),linear-gradient(#8aa84f,var(--bg) 900px)}
+:root{--hero:clamp(300px,52vw,620px)}
+main{max-width:none;margin:0;display:grid;grid-template-columns:184px minmax(0,1fr);grid-template-rows:var(--hero) auto 1fr;column-gap:12px;padding:0 16px 24px 0}
+#art{position:absolute;top:0;left:0;width:100%;height:var(--hero);z-index:-1}
+h1{grid-area:1/2;align-self:start;text-align:left;margin:14px 0;color:#6b4e7d;text-shadow:0 0 12px #fff}
+#note{grid-area:2/2;justify-self:start;background:var(--card);padding:4px 14px;border-radius:20px}
+#shell{display:contents}#nav{display:none}
+#side{grid-area:1/1/4/2;align-self:start;position:sticky;top:12px;margin:12px 0 0 12px;flex-wrap:nowrap;padding:14px 10px;border-radius:24px;background:color-mix(in srgb,var(--card) 68%,transparent);backdrop-filter:blur(14px);box-sizing:border-box;height:calc(100vh - 24px);overflow:auto}
+#side button{border:0;background:none;text-align:left;border-radius:12px;flex:none}
+#side button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+#side::before{content:"✿ 2027";font:28px Cambria,'Cormorant Garamond',serif;margin-bottom:8px}
+section{background:color-mix(in srgb,var(--card) 74%,transparent);backdrop-filter:blur(14px);border:1.5px solid var(--gold);outline:0;border-radius:44px 44px 18px 18px}
+@media(max-width:600px){main{grid-template-columns:104px minmax(0,1fr);padding-right:6px}#side{margin-left:4px;padding:8px 4px}#side button{padding:6px;font-size:15px}#view{grid-template-columns:minmax(0,1fr)}}
+.days i{border:0;background:none;text-align:center;font-style:normal;line-height:1;color:var(--rose)}
+.sw{animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{rotate:-7deg}to{rotate:7deg}}
+.petal{animation:pt 9s linear infinite}@keyframes pt{from{translate:0 0;rotate:0deg}to{translate:60px 450px;rotate:40deg}}
+.book{position:relative;height:340px;max-width:600px;margin:auto;perspective:1400px}
+.page{position:absolute;top:0;left:50%;width:50%;height:100%;box-sizing:border-box;padding:12px;text-align:center;background:#fdf6e6;color:#6b4e7d;border:2px solid var(--gold);border-radius:2px 14px 14px 2px;box-shadow:inset 14px 0 18px -14px #0006;transform-origin:left;transform-style:preserve-3d;transition:transform 1s,z-index 0s .4s;backface-visibility:visible;cursor:pointer}
+.page>div{backface-visibility:hidden}.page b{display:block;font-size:24px}
+.page::after{content:"❁ ✿ ❀";position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:#c9789a;background:#f6ead2;transform:rotateY(180deg);backface-visibility:hidden;border-radius:14px 2px 2px 14px}
+.page:first-child{background:#6f4a63;color:#fdf6e6}
+.page.turn{transform:rotateY(-180deg)}
+@media(prefers-reduced-motion:reduce){.sw,.petal{animation:none}.page{transition:none}.petal{display:none}}
+#art{position:fixed;inset:0;width:100vw;height:100vh}
+main{grid-template-rows:auto auto 1fr;padding-top:0}
+#note{grid-area:1/2;justify-self:stretch;margin:clamp(40px,14vh,150px) 4px 6px;padding:14px 18px;border:1.5px solid var(--gold);border-radius:24px;background:color-mix(in srgb,var(--card) 74%,transparent);backdrop-filter:blur(14px)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;text-align:center}
+.stats div{border:1px solid var(--gold);border-radius:30px 30px 10px 10px;padding:8px;background:var(--card)}.stats b{display:block;font-size:28px}
+main{display:block;padding:0}
+#shell{display:grid;grid-template-columns:184px minmax(0,1fr);gap:12px;margin:0;padding:0 14px 24px 0}
+#left{grid-area:1/1;position:sticky;top:12px;align-self:start;height:calc(100vh - 24px);box-sizing:border-box;margin:12px 0 0 12px;overflow:auto;border-radius:24px;padding:10px;background:color-mix(in srgb,var(--card) 68%,transparent);backdrop-filter:blur(12px)}
+#shell>div:last-child{grid-area:1/2;padding-top:45vh}
+#side{position:static;height:auto;max-height:none;margin:0;padding:0;background:none;backdrop-filter:none;overflow:visible}
+#note{margin:10px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--gold);border-radius:0;background:none;backdrop-filter:none;font-size:14px}
+#note .stats{grid-template-columns:1fr 1fr;gap:4px}#note .stats div{padding:4px;border-radius:12px}#note .stats b{font-size:18px}
+#note div[aria-label]{font-size:14px!important;letter-spacing:1px!important}
+#note button{font-size:13px;padding:3px 8px;margin:2px 0}
+section{background:color-mix(in srgb,var(--card) 62%,transparent);backdrop-filter:blur(8px)}
+@media(max-width:600px){#shell{grid-template-columns:104px minmax(0,1fr);padding-right:6px}#left{margin-left:4px;padding:6px}#note .stats{grid-template-columns:1fr}}
+#shell>div:last-child{padding-top:0}
+#top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;min-height:52vh;padding:14px 4px}
+#hi{color:#6b4e7d;text-shadow:0 0 10px #fff,0 0 4px #fff}#hi p{margin:2px 0}
+#hi h1{font-size:clamp(30px,5vw,54px);line-height:1.05;margin:6px 0}
+#hi input{border:0;background:none;padding:0;color:inherit;text-shadow:inherit;font:inherit;max-width:100%;width:9em;font-style:italic}
+#note{margin:0 0 0 auto;padding:0;border:0;font-size:15px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.pills span,.now,.tools{background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(10px);border:1px solid var(--gold);border-radius:22px;padding:8px 14px}
+.now{display:flex;gap:10px;align-items:center}.now i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal}.now i b{background:var(--card);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 10px}.tools label{cursor:pointer}
+#shell{max-width:1060px;margin:0 auto;grid-template-columns:148px minmax(0,1fr);gap:16px;padding:0 12px 24px}
+#left{margin:12px 0 0;padding:14px 8px;border:1.5px solid #fff9;border-radius:22px}
+#side::before{content:"2027";font-size:24px;margin:0 8px 10px}
+#side{gap:2px}#side button{font-size:15px;padding:7px 8px;white-space:nowrap}
+@media(max-width:600px){#shell{grid-template-columns:100px minmax(0,1fr);gap:8px;padding:0 6px 24px}#left{margin-left:0;padding:8px 3px}#side button{font-size:13px;padding:6px 3px}#side button::before{width:15px}}
+#side button:nth-child(1)::before{content:"☼";display:inline-block;width:20px}#side button:nth-child(2)::before{content:"⚘";display:inline-block;width:20px}#side button:nth-child(3)::before{content:"✎";display:inline-block;width:20px}#side button:nth-child(4)::before{content:"▦";display:inline-block;width:20px}#side button:nth-child(5)::before{content:"▩";display:inline-block;width:20px}#side button:nth-child(6)::before{content:"❦";display:inline-block;width:20px}#side button:nth-child(7)::before{content:"❀";display:inline-block;width:20px}
+#shell>#left{grid-area:1/1}#shell>div:last-child{grid-area:1/2}
+#hi h1{letter-spacing:0}#view section{border:1.5px solid var(--gold);outline:0}
+#hi{background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);text-shadow:none;border:1.5px solid var(--gold);border-radius:44px 44px 18px 18px;padding:14px 22px;backdrop-filter:blur(10px)}#hi h1{color:var(--ink);text-shadow:none}#hi[hidden]{display:none}
+h2,#hi h1,#side::before{color:#9c527c}::placeholder{color:#8f7a99}@media(prefers-color-scheme:dark){h2,#hi h1,#side::before{color:#f0b8d2}::placeholder{color:#c3b4cc}}
+#vbg{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-1}#vbg[hidden]{display:none}
+.clean #view,.clean #hi,.clean #left,.clean .pills,.clean .tools>:not(#cl){display:none}
+#shell{max-width:none;margin:0;padding-left:0;padding-right:8px}#left{margin-left:6px}
+#top{flex-wrap:nowrap;padding:12px 0}#top>*{min-width:0}
+#hi{padding:8px 16px;border-radius:28px 28px 14px 14px;font-size:14px}#hi h1{font-size:clamp(22px,2.8vw,32px);margin:2px 0}#hi h1 br{display:none}#hi h1 input{width:5em;margin-left:8px}
+#note{margin-left:auto;font-size:13px}.pills span,.now{padding:6px 10px}
+#hi p input{padding-left:4px}
+.week{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.day{border:1px solid var(--gold);border-radius:24px 24px 10px 10px;padding:8px;text-align:center}.day .row{text-align:left;font-size:15px}.day button{padding:0 8px}
+.day.today{background:color-mix(in srgb,var(--rose) 22%,transparent)}
+.wrap{flex-wrap:wrap}
+.bloom{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px}.bloom svg{flex:1 1 260px;max-width:440px;min-width:0}.bloom>div{flex:1 1 180px;max-width:300px}.pc{font-size:52px;color:var(--rose);line-height:1}.bloom p{margin:6px 0}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;margin:8px 0;font-size:16px}.bar i{display:block;width:100%;height:8px;border-radius:8px;background:color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden}.bar u{display:block;height:100%;background:var(--rose)}
+#view{container-type:inline-size}.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.duo section{padding:12px;border-radius:24px}.duo h2{font-size:20px;margin:0 0 6px}.side{font-size:15px}.side .row{margin:3px 0;gap:6px}.side button,.side input:not([type=checkbox]){font-size:14px;padding:3px 10px}.side form{flex-wrap:wrap}.side form input{flex:1 1 90px}
+@container(min-width:440px){.duo{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.duo .bloom{gap:6px}.duo .bloom svg{flex-basis:200px}.duo .bloom>div{flex-basis:150px}.duo .pc{font-size:38px}
+.shades{display:flex;flex-wrap:wrap;gap:4px}.side .shades button,.shades button{font-size:13px;padding:3px 8px;display:flex;align-items:center;gap:5px}.shades i{width:12px;height:12px;border-radius:50%;pointer-events:none}
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}.party i{position:absolute;top:-20px;width:14px;height:10px;border-radius:80% 0;animation:fall linear both}@keyframes fall{to{translate:var(--x) 105vh;rotate:540deg}}
+.party b{position:absolute;top:18px;left:50%;translate:-50% 0;width:max-content;max-width:90vw;text-align:center;padding:10px 20px;border-radius:24px;background:var(--card);border:1.5px solid var(--gold);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.party i{display:none}}
+</style></head><body><video id="vbg" autoplay muted loop playsinline hidden></video>
+<main>
+
+<svg id="art" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" role="img"></svg>
+
+<div id="shell"><div id="left"><nav id="side"></nav></div><div><header id="top"><div id="hi"></div><div id="note"></div></header><nav id="nav"></nav><div id="view"></div></div></div>
+</main><script>
+const K='taman2027';let S={h:[],done:{},todo:[],goal:[],event:[],text:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('Data can’t be saved in this browser')}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+S.cats=S.cats||['Career','Finance','Time','Health','Family','Home','Study','Books','Travel','Studio'].map((n,i)=>({id:'c'+i,n}));
+const OLD={Karier:'Career',Keuangan:'Finance',Waktu:'Time',Kesehatan:'Health',Keluarga:'Family',Rumah:'Home',Studi:'Study',Buku:'Books',Perjalanan:'Travel'};S.cats.forEach(c=>c.n=OLD[c.n]||c.n);
+(S.pics||[]).forEach(p=>p.cat=p.cat||'c0');let open=null,sure=false;
+const d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const $=i=>document.getElementById(i);const MOODS=['Happy','Calm','Excited','In Love','Surprised','Empathetic','Sad','Anxious','Stressed','Angry','Annoyed','Confused','Scared','Disappointed','Depressed','Envious','Disgusted','Guilty'];let tab='Today',arm='';S.road=S.road||[];S.jr=S.jr||[];S.hist=S.hist||[];
+const net=async(path,body)=>{if(!S.url)return null;const r=await fetch(S.url.replace(/\/$/,'')+path,{method:body?'POST':'GET',headers:{'x-key':S.key},body:body&&JSON.stringify(body)});if(!r.ok)throw Error(await r.text());return r.json()};
+const rs=k=>`<button data-reset="${k}">${arm==k?'Click again to reset':'Reset'}</button>`;
+const del=(k,id)=>`<button data-dh="${k}" data-id="${id}" aria-label="Delete from history">×</button>`;
+const all=k=>`<button data-da="${k}">${arm=='all-'+k?'Click again to delete all':'Delete all history'}</button>`;
+const hist=k=>{const rows=k=='h'?Object.entries(S.done).filter(([,v])=>v.length).sort().reverse().map(([d,v])=>`<div class="row"><span>${d}: ${v.map(esc).join(', ')}</span>${del(k,d)}</div>`):S.hist.map((x,i)=>x.k!=k?'':`<div class="row"><span>${x.at}: ${x.ok?'✓ ':''}${esc(x.t)}</span>${del(k,i)}</div>`).filter(Boolean).reverse();return `<details data-d="${k}"><summary>History</summary>${rows.slice(0,30).join('')+(rows.length?all(k):'<p>Nothing yet.</p>')}</details>`};
+const entries=k=>{const rows=S.jr.map((x,i)=>k=='ref'&&!/^Ref/.test(x.t)?'':`<details data-d="${k}${i}"><summary>${x.date} ${esc(x.t)} ${x.sent?'(in Notion)':'(in browser)'}</summary><p>${esc(x.b)}</p><button data-dh="${k}" data-id="${i}">Delete entry</button></details>`).filter(Boolean).reverse();return rows.length?rows.join('')+all(k):''};
+const len=m=>new Date(2027,m+1,0).getDate();
+const ticks=p=>Object.entries(S.done).filter(([k])=>k.startsWith(p)).reduce((a,[,v])=>a+v.filter(x=>S.h.includes(x)).length,0);
+
+const C=['#e8799b','#a98bd0','#f0b24a','#6fa8c9','#e2735a','#f4d6e2'];
+const petals=(n,d,c)=>Array.from({length:n},(_,p)=>`<path d="${d}" fill="${c}" transform="rotate(${p*360/n})"/>`).join('');
+const flower=(t,c)=>[
+ petals(6,'M0 0C-14-10-7-28 0-34C7-28 14-10 0 0',c)+petals(6,'M0 0L0-22',c),
+ petals(8,'M0 0C-18-8-14-28 0-25C14-28 18-8 0 0',c)+petals(5,'M0 0C-10-4-8-16 0-14C8-16 10-4 0 0','#f7c5d3'),
+ `<path d="M0 14C-28 6-24-18-18-26L-8-12L0-30L8-12L18-26C24-18 28 6 0 14Z" fill="${c}"/>`][t]+'<circle r="5" fill="#f3c94f"/>';
+const glass=(x,y,z,t,c)=>`<g transform="translate(${x} ${y}) scale(${z})" stroke="var(--lead)" stroke-width="2">${flower(t,c)}</g>`;
+const wing=(x,y,c)=>`<g class="fly" fill="${c}" stroke="var(--lead)" stroke-width="1.5"><path d="M${x} ${y}c-22-26-38-6-18 6c-16 6-2 24 18-2c20 26 34 8 18 2c20-12 4-32-18-6z"/></g>`;
+const rose=(x,y,r,c='#f2a7c0')=>`<g transform="translate(${x} ${y})"><g class="sw" style="animation-delay:-${(x%40)/10}s"><circle r="${r}" fill="${c}" stroke="#7a4a5a"/><path d="M${-r*.6} 0a${r*.6} ${r*.6} 0 1 1 ${r*.6} ${r*.6}a${r*.4} ${r*.4} 0 1 1 0 ${-r*.8}a${r*.2} ${r*.2} 0 1 1 0 ${r*.4}" fill="none" stroke="#7a4a5a"/></g></g>`;
+const PAL=['#f2a7c0','#fff1e6','#c9a3e0','#f7c65a','#f08a6c','#9cc3ee','#e5638f'];
+const R=i=>Math.abs(Math.sin(i*91.7)*1000)%1;
+const arch=(cx,w,top,base,n,size,leaf)=>{let o=`<path d="M${cx-w} ${base}V${top+w}a${w} ${w} 0 0 1 ${2*w} 0V${base}" fill="none" stroke="${leaf}" stroke-width="${size*3.4}" stroke-linecap="round"/>`;
+for(let i=0;i<n;i++){const t=i/(n-1),side=t<.3?-1:t>.7?1:0,a=Math.PI*(1+(t-.3)/.4),x=side?cx+side*w:cx+w*Math.cos(a),y=side?top+w+(base-top-w)*(side<0?1-t/.3:(t-.7)/.3):top+w+w*Math.sin(a);o+=rose(x+(R(i)-.5)*size*2.5,y+(R(i+7)-.5)*size*2.5,size*(.6+R(i+3)*.7),PAL[(i*3+(cx|0))%PAL.length])}return o};
+function art(){
+const p=Math.min(1,ticks('2027')/((S.h.length||1)*365));
+let o=bgUrl||S.bg?`<image href="${bgUrl||S.bg}" width="800" height="420" preserveAspectRatio="xMidYMid slice"/>`:`<defs><radialGradient id="sun" cx=".15" cy="0" r="1"><stop stop-color="#fff3c4"/><stop offset=".5" stop-color="#cfd99a"/><stop offset="1" stop-color="#6f8f4e"/></radialGradient></defs><rect width="800" height="420" fill="url(#sun)"/>`+Array.from({length:30},(_,i)=>`<circle cx="${i*29}" cy="${90+R(i)*110}" r="${35+R(i+9)*40}" fill="${['#55753a','#6d8c46','#86a457'][i%3]}" opacity=".75"/>`).join('')+`<rect y="270" width="800" height="150" fill="#8aa84f"/><path d="M370 270H430L620 420H180Z" fill="#d9bf94"/>`+arch(400,55,140,275,8,6,'#5f8240')+arch(400,120,85,310,10,8,'#4f7234')+arch(400,385,8,420,16,15,'#3f602b');
+for(let i=0;i<16;i++)o+=`<ellipse class="petal" cx="${R(i)*780}" cy="-10" rx="7" ry="4" fill="${PAL[i%PAL.length]}" style="animation-delay:-${R(i+4)*9}s"/>`;
+$('art').innerHTML=o;
+const vid=bgType.startsWith('video'),v=$('vbg');v.hidden=!vid;if(vid&&v.src!==bgUrl){v.src=bgUrl;v.muted=true}if(!vid&&v.src){v.removeAttribute('src');v.load()}$('art').setAttribute('style',vid?'display:none':'');$('art').setAttribute('aria-label','Rose garden archway');
+const t=stat(),lv=Math.floor(t.xp/100)+1;
+$('note').innerHTML=`<div class="pills"><span>🔥 ${t.streak} day streak</span><span>${t.xp} points</span><span>Level ${lv}</span></div><div class="tools"><button id="cl">${S.clean?'Show content':'Hide content'}</button><button id="pv">${pv?'Close preview':'Preview full year'}</button><button id="exp">Export backup</button><label>${pending?'':'Import backup'}<input type="file" accept=".json,application/json" id="imp" hidden></label>${pending?'<button id="impok">Replace my data with this backup</button><button id="impno">Cancel</button>':''}<label>Change background<input type="file" accept="image/*,video/mp4" id="bg" hidden></label>${bgUrl||S.bg?'<button id="nobg">Default background</button>':''}</div>`;
+}
+function stat(){
+if(pv)return{days:365,streak:365,best:365,xp:365*30,ticks:1095,top:'Reading (sample)',mood:'Calm (sample)',goal:8,todo:120,jr:200};
+const keys=Object.keys(S.done).filter(k=>S.done[k].length).sort();
+let best=0,run=0,prev=0,streak=0;keys.forEach(k=>{const v=Date.parse(k);run=v-prev==864e5?run+1:1;prev=v;best=Math.max(best,run)});
+if(prev&&Date.parse(today)-prev<=864e5)streak=run;
+const y=keys.filter(k=>k.startsWith('2027')),all=y.flatMap(k=>S.done[k]),top=l=>{const c={};l.forEach(x=>c[x]=(c[x]||0)+1);return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'none yet'};
+const goal=(S.pics||[]).filter(p=>p.won).length,jr=S.jr.length,ticks=Object.values(S.done).flat().length;
+return{days:y.length,streak,best,ticks:all.length,top:top(all),mood:top(Object.keys(S.text).filter(k=>k.startsWith('m2027')).map(k=>S.text[k])),goal,jr,todo:[...S.todo,...S.hist.filter(x=>x.k=='todo')].filter(x=>x.ok).length,xp:ticks*10+jr*20+goal*100}
+}
+let leaf=0,pv=false,bgUrl='',bgType='';
+const idb=(mode,fn)=>new Promise((res,rej)=>{const o=indexedDB.open('taman',1);o.onupgradeneeded=()=>o.result.createObjectStore('f');o.onerror=rej;o.onsuccess=()=>{const tx=o.result.transaction('f',mode),r=fn(tx.objectStore('f'));tx.oncomplete=()=>res(r.result);tx.onerror=rej}});
+let pending=null;
+$('note').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+if(e.target.id=='imp'){try{const x=JSON.parse(await f.text());if(x.app!='garden2027'||!Array.isArray(x.data.h))throw 0;pending=x.data;art()}catch(err){alert('This file is not a Garden 2027 backup')}return}bgUrl=URL.createObjectURL(f);bgType=f.type;delete S.bg;save();art();try{await idb('readwrite',o=>o.put(f,'bg'))}catch(x){alert('Background can’t be saved, it shows only for now')}};
+$('note').onclick=e=>{
+if(e.target.id=='exp'){const {key,...data}=S,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'garden2027',data})],{type:'application/json'}));a.download='garden-2027-backup-'+today+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+if(e.target.id=='impno'){pending=null;art()}
+if(e.target.id=='impok'){try{localStorage.setItem(K,JSON.stringify({...pending,key:S.key}));location.reload()}catch(err){alert('Backup can’t be saved in this browser')}}
+if(e.target.id=='cl'){S.clean=!S.clean;save();draw()}if(e.target.id=='pv'){pv=!pv;tab=pv?'Year':'Today';draw()}if(e.target.id=='nobg'){bgUrl=bgType='';delete S.bg;save();art();idb('readwrite',o=>o.delete('bg')).catch(()=>{})}};
+const box=(t,b,w)=>`<section class="${w||''}"><h2>${t}</h2>${b}</section>`;
+const form=(k,ph,date)=>`<form class="row" data-k="${k}">${date?'<input type="date" required value="'+today+'">':''}<input name="t" placeholder="${ph}" required><button>Add</button></form>`;
+const list=(k,check)=>S[k].map((x,i)=>`<div class="row">${check?`<input type="checkbox" data-c="${k}" data-i="${i}" ${x.ok?'checked':''}>`:''}<span>${x.date?esc(x.date)+', ':''}${esc(x.t)}</span><button data-x="${k}" data-i="${i}" aria-label="Delete">×</button></div>`).join('');
+const area=(k,ph)=>`<textarea data-t="${k}" placeholder="${ph}">${esc(S.text[k]||'')}</textarea>`;
+const remote=()=>box('From My Journal',(S.remote||[]).map(x=>`<p>${esc(x.date)} <a href="${esc(x.url)}" target="_blank">${esc(x.t)}</a></p>`).join('')||'<p>Connect Notion in the Journal tab.</p>');
+const pull=()=>net('/entries').then(r=>{if(r){S.remote=r;save();if(tab=='Journal'||tab=='Reflection')draw()}}).catch(()=>{});
+const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const week=()=>Array.from({length:7},(_,i)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7+i);return{k:iso(x),label:x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}});
+const SHADES={Mix:['#ffdbe8','#ffc4d8','#f7a8c4','#ee8fb2','#e36a9b','#ffb3ba'],Blush:['#ffe3ec','#ffd0df','#fbbdd0'],Peach:['#ffd3c9','#ffbdb3','#f8a39d'],Fuchsia:['#f58cc4','#ea63ad','#d94496'],Berry:['#d9678f','#c24a78','#a93665']};
+const full=()=>{const l=[...S.h.map(h=>(S.done[today]||[]).includes(h)),...[...S.todo,...S.event].filter(x=>x.date==today).map(x=>!!x.ok)];return l.length>0&&l.every(Boolean)};
+function celebrate(msg){
+document.querySelectorAll('.party').forEach(x=>x.remove());
+const box=document.createElement('div'),P=SHADES[S.shade]||SHADES.Mix;box.className='party';box.setAttribute('role','status');
+box.innerHTML='<b>'+msg+'</b>'+Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${P[i%P.length]};animation-delay:${Math.random()*1.2}s;animation-duration:${2.5+Math.random()*2}s;--x:${Math.random()*160-80}px"></i>`).join('');
+document.body.appendChild(box);setTimeout(()=>box.remove(),6000)}
+function sakura(){
+const name=SHADES[S.shade]?S.shade:'Mix',P=SHADES[name],pics=S.pics||[],won=pics.filter(p=>p.won).length,vr=pics.length?won/pics.length:0,hit=S.road.filter(x=>x.ok).length,rr=S.road.length?hit/S.road.length:0,sx=(.82+vr*.19).toFixed(3),sy=(.7+vr*.36).toFixed(3);
+const g=[['Habits',S.h.filter(h=>(S.done[today]||[]).includes(h)).length,S.h.length],...[['Tasks',S.todo],['Events',S.event]].map(([n,l])=>{const x=l.filter(i=>i.date==today);return[n,x.filter(i=>i.ok).length,x.length]})];
+const done=g.reduce((a,x)=>a+x[1],0),all=g.reduce((a,x)=>a+x[2],0),r=all?done/all:0,pc=Math.round(r*100);
+const msg=!all?'Add a habit, task or event to start growing':r==0?'Your buds are waiting':r<.5?'First blossoms are opening':r<1?'The tree is filling with flowers':'Full bloom! Everything is done';
+const C5=[[92,104,58],[168,68,66],[252,100,60],[62,152,42],[278,150,44],[180,126,58]],N=84,open=Math.round(r*N);
+let o=`<ellipse cx="170" cy="286" rx="140" ry="12" fill="var(--sage)" opacity=".45"/><g transform="translate(170 286) scale(${sx} ${sy}) translate(-170 -286)"><g fill="none" stroke="#6b4636" stroke-linecap="round"><path d="M166 286C178 240 154 215 170 165" stroke-width="22"/><path d="M168 205C140 180 115 165 88 112M169 180C172 140 160 110 168 70M170 195C200 170 225 150 252 105" stroke-width="10"/><path d="M125 170C100 165 80 165 62 152M215 162C240 160 258 160 278 150M167 135C180 130 190 115 205 88" stroke-width="5"/></g>`;
+for(let i=0;i<N;i++){const j=(i*37)%N,[x,y,w]=C5[j%6],a=R(j+1)*6.283,d=Math.sqrt(R(j+50))*w,px=(x+Math.cos(a)*d).toFixed(1),py=(y+Math.sin(a)*d*.72).toFixed(1);
+o+=i<open?`<g transform="translate(${px} ${py}) scale(${(.34+R(j+9)*.16).toFixed(2)}) rotate(${j*47%360})">${petals(5,'M0 0C-20-8-22-30-6-32L0-26L6-32C22-30 20-8 0 0',P[j%P.length])}<circle r="6" fill="#f3c94f"/></g>`:`<circle cx="${px}" cy="${py}" r="3.2" fill="${P[P.length-1]}" opacity=".75"/>`}
+o+='</g>';
+for(let i=0;i<Math.round(r*16);i++)o+=`<ellipse cx="${50+R(i+20)*240}" cy="${282+R(i+31)*9}" rx="5" ry="3" fill="${P[i%P.length]}"/>`;
+for(let i=0;i<Math.round(rr*110);i++){const x=34+R(i+60)*272,y=287+R(i+71)*9,l=7+rr*13+R(i+83)*6;o+=`<path d="M${x-3} ${y}Q${x-2} ${y-l*.6} ${x-6} ${y-l}Q${x+1} ${y-l*.6} ${x} ${y}Q${x+1} ${y-l*.8} ${x+5} ${y-l*.9}Q${x+4} ${y-l*.4} ${x+3} ${y}Z" fill="${['#6b8a3e','#86a457','#55753a'][i%3]}"/>`}
+return `<div class="bloom"><svg viewBox="0 -20 340 320" role="img" aria-label="Sakura tree, ${pc}% in bloom">${o}</svg><div><b class="pc">${pc}%</b><p>${done} of ${all} done today</p>${g.map(([n,a,b])=>`<div class="bar"><span>${n}</span><span>${a}/${b}</span><i><u style="width:${b?a/b*100:0}%"></u></i></div>`).join('')}<p><em>${msg}</em></p><p>Tree height: ${won}/${pics.length} visions<br>Grass: ${hit}/${S.road.length} roadmap targets</p><div class="shades" role="group" aria-label="Blossom color">${Object.entries(SHADES).map(([n,c])=>`<button type="button" data-shade="${n}" aria-pressed="${n==name}"><i style="background:linear-gradient(135deg,${c[0]},${c[c.length-1]})"></i>${n}</button>`).join('')}</div></div></div>`}
+const views={
+'Today':()=>'<div class="duo wide">'+box('Today in bloom',`<div id="tree">${sakura()}</div>`)+'<div class="side">'+box('Habits',S.h.map((h,i)=>`<div class="row"><input type="checkbox" data-h="${i}" ${(S.done[today]||[]).includes(h)?'checked':''}><span>${esc(h)}</span><button data-x="h" data-i="${i}" aria-label="Delete">×</button></div>`).join('')+form('h','E.g. read 10 pages')+rs('h')+hist('h'))+box('Today’s events',S.event.map((e,i)=>e.date==today?`<label class="row"><input type="checkbox" data-c="event" data-i="${i}" ${e.ok?'checked':''}><span>${esc(e.t)}</span></label>`:'').join('')||'<p>No events yet. Add them in Calendar.</p>')+'</div></div>'+box('This week',(()=>{const days=week(),row=x=>`<div class="row"><input type="checkbox" data-c="todo" data-i="${x.i}" ${x.ok?'checked':''}><span>${esc(x.t)}</span><button data-x="todo" data-i="${x.i}" aria-label="Delete">×</button></div>`,all=S.todo.map((x,i)=>({...x,i})),other=all.filter(x=>!days.some(d=>d.k==x.date));
+return '<div class="week">'+days.map(d=>`<div class="day${d.k==today?' today':''}"><b>${d.label}</b>${all.filter(x=>x.date==d.k).map(row).join('')}</div>`).join('')+(other.length?'<div class="day"><b>Other</b>'+other.map(row).join('')+'</div>':'')+'</div>'+`<form class="row wrap" data-k="todo"><select name="day" aria-label="Day">${days.map(d=>`<option value="${d.k}" ${d.k==today?'selected':''}>${d.label}</option>`).join('')}</select><input name="t" placeholder="Add a task" required><button>Add</button></form>`})()+rs('todo')+hist('todo'),'wide'),
+'Roadmap':()=>box('Roadmap 2027',[0,1,2,3].map(q=>`<div class="tl"><b>Quarter ${q+1}</b>`+S.road.map((x,i)=>Math.floor(x.m/3)!=q?'':`<div class="row"><input type="checkbox" data-c="road" data-i="${i}" ${x.ok?'checked':''}><span>${M[x.m]}: ${esc(x.t)}</span><button data-x="road" data-i="${i}">×</button></div>`).join('')+'</div>').join('')+`<form class="row" data-k="road"><select aria-label="Month">${M.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select><input name="t" placeholder="Target" required><button>Add</button></form>`,'wide'),
+'Journal':()=>box('Write a journal',`<form data-k="jr"><p class="row"><input name="t" placeholder="Title" required><select name="r" aria-label="Today’s mood">${(S.moods&&S.moods.length?S.moods:MOODS).map(n=>`<option ${S.text['m'+today]==n?'selected':''}>${n}</option>`).join('')}</select></p><textarea name="b" placeholder="Write about your day"></textarea><button>Save</button></form>`)+box('Journal history',entries('jr')||'<p>No entries yet.</p>')+remote()+box('Notion connection',`<input data-set="url" value="${esc(S.url||'')}" placeholder="URL Worker"><input data-set="key" type="password" value="${esc(S.key||'')}" placeholder="Secret key"><button data-test="1">Test connection</button>`),
+'Calendar':()=>box('Calendar',list('event')+form('event','Event name',1)+rs('event')+hist('event')),
+'Year':()=>box('Full year','<p>One dot for each day. A flower appears when you tick a habit, and grows as you complete more.</p>'+'<div class="months">'+M.map((n,m)=>`<div><b>${n}</b><div class="days">${Array.from({length:len(m)},(_,j)=>{const k=`2027-${String(m+1).padStart(2,'0')}-${String(j+1).padStart(2,'0')}`,r=pv?.35+R(m*40+j)*.65:S.h.length?ticks(k)/S.h.length:0;return `<i title="${k}" style="color:${r?PAL[[0,2,3,4,5,6][(m*31+j)%6]]:'var(--ink)'};opacity:${r?.55+r*.45:.3};font-size:${r?12+r*8:10}px">${r?'✿':'•'}</i>`}).join('')}</div></div>`).join('')+'</div>','wide')+(()=>{const t=stat();let z=5;leaf=0;const pg=(h,l)=>`<div class="page" data-page="1" style="z-index:${z--}"><div><h2>${h}</h2>${l.map(([a,v])=>`<p>${a}<b>${esc(v)}</b></p>`).join('')}</div></div>`;
+return box('2027 Report'+(pv?' (sample)':''),'<div class="book" id="book">'+pg('✿ My garden report',[['Level',Math.floor(t.xp/100)+1],['Tap to open','❁']])+pg('Consistency',[['Days in bloom',t.days+' of 365'],['Longest streak',t.best+' days'],['Habits ticked',t.ticks]])+pg('Me this year',[['Top habit',t.top],['Most frequent mood',t.mood],['Journal entries',t.jr]])+pg('Achievements',[['Tasks done',t.todo],['Visions achieved',t.goal]])+'</div><p style="text-align:center"><button data-page="-1">Previous</button> <button data-page="1">Next</button></p>','wide')})(),
+'Reflection':()=>M.map((n,m)=>m).filter(m=>m==(d.getFullYear()<2027?0:d.getMonth())).map(m=>box('Reflection '+M[m],area('a'+m,'What grew this month?')+area('b'+m,'What needs pruning?')+area('c'+m,'What will you plant next month?')+`<button data-ref="${m}">Save to history</button>`)).join('')+box('Reflection history',entries('ref')||'<p>Nothing yet.</p>')+remote(),
+'Vision':()=>{const c=S.cats.find(x=>x.id==open),pick=(id,l)=>`<label>${l} <input type="file" accept="image/*" id="${id}" ${id=='up'?'multiple':''}></label>`;
+if(!c)return box('Vision board','<div class="tiles">'+S.cats.map((x,i)=>{const src=x.cover||((S.pics||[]).find(p=>p.cat==x.id)||{}).src;return `<button class="tile" data-open="${x.id}"><span class="cover">${src?`<img src="${src}" alt="">`:`<svg viewBox="-50 -50 100 100" style="background:${C[i%6]}55"><g stroke="var(--lead)" stroke-width="2">${flower(i%3,C[(i+1)%6])}</g></svg>`}</span>${esc(x.n)}</button>`}).join('')+'</div>'+form('cats','New area')+area('visi','Who I want to be by the end of 2027'),'wide');
+return box(esc(c.n),`<button data-back="1">Back to all areas</button><p>${pick('cover','Change cover:')}</p><p>${pick('up','Add pictures:')}</p><div class="pics">`+(S.pics||[]).map((p,i)=>p.cat!=c.id?'':`<figure><img src="${p.src}" alt="${esc(p.t)}">${p.set?`<p>${esc(p.t)}</p>`:`<input data-cap="${i}" value="${esc(p.t)}" placeholder="Description" style="width:100%">`}<button data-set-pic="${i}">${p.set?'Edit':'Save'}</button> <button data-won="${i}" aria-pressed="${!!p.won}">${p.won?'✿ Achieved '+p.won:'Mark achieved'}</button> <button data-x="pics" data-i="${i}">Delete</button></figure>`).join('')+'</div>'+area('v'+c.id,'Hopes and next steps for this area')+`<button data-del="1">${sure?'Click again to delete this area and its pictures':'Delete this area'}</button>`,'wide')}
+};
+function greet(){
+const h=new Date().getHours(),g=h<4||h>=21?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+$('hi').hidden=tab!='Today';
+$('hi').innerHTML=`<p>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p><h1>${g},<br><input data-me="name" aria-label="Name" value="${esc(S.name||'Rey')}"></h1><p>Word for 2027: <input data-me="word" aria-label="Word for 2027" value="${esc(S.word||'bloom')}"></p>`;
+}
+function draw(){document.body.className=S.clean?'clean':'';greet();art();[['side',['Today','Roadmap','Journal','Calendar','Year','Reflection','Vision']]].forEach(([id,l])=>$(id).innerHTML=l.map(n=>`<button aria-pressed="${n==tab}">${n}</button>`).join(''));$('view').innerHTML=views[tab]()}
+function redraw(){const o=[...document.querySelectorAll('#view details[open]')].map(x=>x.dataset.d);draw();o.forEach(k=>{const e=document.querySelector(`#view details[data-d="${k}"]`);if(e)e.open=true})}
+idb('readonly',o=>o.get('bg')).then(b=>{if(b){bgUrl=URL.createObjectURL(b);bgType=b.type;art()}}).catch(()=>{});
+$('hi').onchange=e=>{const k=e.target.dataset.me;if(k){S[k]=e.target.value.trim();save()}};
+$('side').onclick=$('nav').onclick=e=>{if(e.target.tagName=='BUTTON'){tab=e.target.textContent;open=null;S.clean=false;save();if(tab=='Journal'||tab=='Reflection')pull();draw()}};
+$('view').onsubmit=e=>{e.preventDefault();const f=e.target,k=f.dataset.k,t=f.t.value.trim();if(!t)return;
+if(k=='road'){S.road.push({t,m:+f.querySelector('select').value})}else if(k=='jr'){const mood=f.r.value,x={t,b:'Mood: '+mood+'\n'+f.b.value,r:'',date:today};S.text['m'+today]=mood;net('/mood',{mood,date:today}).catch(()=>alert('Mood not sent'));S.jr.push(x);net('/journal',x).then(r=>{if(r){x.sent=1;save();draw()}}).catch(()=>alert('Not sent to Notion, saved in this browser'))}else if(k=='h'){if(!S.h.includes(t))S.h.push(t)}else if(k=='todo'){S.todo.push({t,date:f.querySelector('[name=day]').value})}else if(k=='cats')S.cats.push({id:'c'+Date.now(),n:t});else S[k].push(k=='event'?{t,date:f[0].value}:{t});save();draw()};
+$('view').onclick=e=>{const b=e.target.dataset;
+if(b.shade){S.shade=b.shade;save();$('tree').innerHTML=sakura();return}
+if(b.open||b.back){open=b.open||null;sure=false;draw();return}
+if(b.del){if(sure){S.cats=S.cats.filter(x=>x.id!=open);S.pics=(S.pics||[]).filter(p=>p.cat!=open);open=null;sure=false;save()}else sure=true;draw();return}if(b.mood){S.text['m'+today]=b.mood;save();draw();net('/mood',{mood:b.mood,date:today}).catch(()=>alert('Mood not sent to Notion'))}
+if(b.setPic){const p=S.pics[b.setPic];p.set=!p.set;save();draw();return}
+if(b.won){const p=S.pics[b.won];p.won=p.won?'':today;p.id=p.id||Date.now();save();draw();net('/vision',{title:p.t||'Vision '+p.id,area:(S.cats.find(c=>c.id==p.cat)||{}).n||'Other',done:!!p.won,date:p.won}).catch(()=>alert('Vision not sent to Notion'));if(p.won)celebrate('A vision came true ✿');return}
+const hit=e.target.closest&&e.target.closest('[data-page]');if(hit){const l=[...$('book').children];leaf+=hit.classList.contains('turn')?-1:+hit.dataset.page;if(leaf>l.length||leaf<0)leaf=0;l.forEach((p,i)=>{p.classList.toggle('turn',i<leaf);p.style.zIndex=i<leaf?i:l.length-i});return}
+if(b.ref){const m=b.ref,x={t:'Reflection '+M[m],b:['a','b','c'].map(k=>S.text[k+m]||'').join('\n'),r:'',date:today};S.jr.push(x);save();draw();net('/journal',x).then(r=>{if(r){x.sent=1;save();pull()}}).catch(()=>alert('Not sent to Notion'));return}
+if(b.test){net('/moods').then(r=>{if(!r)return alert('Enter the URL first');S.moods=r;save();draw();alert('Connected')}).catch(x=>alert('Failed: '+x.message));return}
+if(b.dh){const k=b.dh;if(k=='h')delete S.done[b.id];else if(k=='jr'||k=='ref')S.jr.splice(+b.id,1);else S.hist.splice(+b.id,1);save();redraw();return}
+if(b.da){const k=b.da;if(arm!='all-'+k){arm='all-'+k;redraw();return}arm='';if(k=='h')S.done={};else if(k=='jr')S.jr=[];else if(k=='ref')S.jr=S.jr.filter(x=>!/^Ref/.test(x.t));else S.hist=S.hist.filter(x=>x.k!=k);save();redraw();return}
+if(b.reset){const k=b.reset;if(arm!=k){arm=k;draw();return}arm='';if(k=='h')S.done[today]=[];else{S.hist.push(...S[k].map(x=>({k,t:x.t,ok:x.ok,at:x.date||today})));S[k]=[]}save();draw();return}if(b.x){S[b.x].splice(b.i,1);save();draw()}};
+$('view').onchange=e=>{const t=e.target,a=t.dataset,was=full();
+if(t.id=='up'||t.id=='cover'){const id=open,cover=t.id=='cover';[...t.files].forEach(async f=>{const b=await createImageBitmap(f),z=Math.min(1,500/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*z;c.height=b.height*z;c.getContext('2d').drawImage(b,0,0,c.width,c.height);const src=c.toDataURL('image/jpeg',.72);if(cover)S.cats.find(x=>x.id==id).cover=src;else(S.pics=S.pics||[]).push({src,t:'',cat:id});save();draw()});return}
+if(a.h){const h=S.h[a.h],l=(S.done[today]||[]).filter(x=>x!=h);if(t.checked)l.push(h);S.done[today]=l;art();net('/habit',{name:h,date:today,done:t.checked}).catch(()=>alert('Habit not sent to Notion'))}
+if(a.c)S[a.c][a.i].ok=t.checked;save();if($('tree'))$('tree').innerHTML=sakura();if(!was&&full())celebrate('Full bloom! Everything is done today ✿')};
+$('view').oninput=e=>{const q=e.target.dataset.set;if(q){S[q]=e.target.value.trim();save()}const k=e.target.dataset.t,c=e.target.dataset.cap;if(c){S.pics[c].t=e.target.value;save()}if(k){S.text[k]=e.target.value;save()}};
+draw();
+</script></body></html>
